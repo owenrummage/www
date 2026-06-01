@@ -1,0 +1,43 @@
+---
+---
+<nav class="theme-toggle" aria-label="Theme">
+  <button
+    type="button"
+    data-theme-set="dark"
+    aria-pressed="true"
+    aria-label="Use dark theme"
+  >NIGHT</button>
+  <span class="theme-toggle__sep" aria-hidden="true">·</span>
+  <button
+    type="button"
+    data-theme-set="light"
+    aria-pressed="false"
+    aria-label="Use light theme"
+  >DAY</button>
+</nav>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-set]');
+
+  function applyTheme(theme: 'dark' | 'light', persist = true) {
+    root.dataset.theme = theme;
+    buttons.forEach((b) => {
+      const isActive = b.dataset.themeSet === theme;
+      b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+    if (persist) {
+      try { localStorage.setItem('theme', theme); } catch {}
+    }
+  }
+
+  const initial = (root.dataset.theme === 'light' ? 'light' : 'dark') as 'dark' | 'light';
+  applyTheme(initial, false);
+
+  buttons.forEach((b) => {
+    b.addEventListener('click', () => {
+      const next = b.dataset.themeSet as 'dark' | 'light';
+      applyTheme(next, true);
+    });
+  });
+</script>

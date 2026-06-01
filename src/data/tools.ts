@@ -1,0 +1,15 @@
+export const tools: string[] = [
+  'Linux',
+  'macOS',
+  'Windows',
+  'Python',
+  'TypeScript',
+  'Svelte',
+  'TailwindCSS',
+  'Docker',
+  'Git',
+  'GitHub',
+  'nginx',
+  'Azure',
+  'GoogleWorkspace',
+];
