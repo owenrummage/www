@@ -155,7 +155,7 @@ export default function () {
         headers: {
             "Cache-Control": "no-cache, no-store, must-revalidate",
             "Content-Type": "text/plain; charset=utf-8",
-            Vary: "User-Agent",
+            Vary: "User-Agent, Accept",
             "X-Content-Type-Options": "nosniff",
         },
     });
