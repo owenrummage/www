@@ -3,9 +3,10 @@ import Layout from "../layouts/Layout.astro";
 import { work } from "../data/work";
 import { practice } from "../data/practice";
 import { tools } from "../data/tools";
+import { projects, websites } from "../data/projects";
 
 const description =
-    "Systems engineer and founder building open, scalable infrastructure, cloud platforms, and networks that prioritize simplicity over complexity.";
+    "Systems engineer specializing in Linux infrastructure, network engineering, cloud platforms, and automation.";
 ---
 
 <script>
@@ -22,9 +23,9 @@ const description =
                 </button>
             </h1>
             <p class="hero__statement">
-                Systems engineer and founder building open, scalable
-                infrastructure, cloud platforms, and networks that prioritize
-                simplicity over complexity.
+                Systems engineer specializing in Linux infrastructure, network
+                engineering, cloud platforms, and automation. Based in
+                Nashville, Tennessee.
             </p>
             <p class="hero__contact">
                 <a class="link" href="mailto:hello@rummage.cc"
@@ -47,7 +48,8 @@ const description =
 
         <hr class="rule" />
 
-        <section class="work" aria-label="Work history">
+        <section class="work" aria-labelledby="experience-heading">
+            <h2 class="section-heading" id="experience-heading">Experience</h2>
             {
                 work.map((role) => (
                     <article
@@ -62,19 +64,11 @@ const description =
                                 aria-pressed="false"
                                 data-role-pin
                             >
-                                {role.current ? (
-                                    <span class="role__live">
-                                        <span>{role.years}</span>
-                                    </span>
-                                ) : (
-                                    <span class="role__years">
-                                        {role.years}
-                                    </span>
-                                )}
+                                <span class="role__years">{role.years}</span>
                             </button>
                         </div>
                         <div class="role__body">
-                            <h2 class="role__title">{role.title}</h2>
+                            <h3 class="role__title">{role.title}</h3>
                             <p class="role__company">{role.company}</p>
                             <p class="role__description">{role.description}</p>
                         </div>
@@ -85,16 +79,17 @@ const description =
 
         <hr class="rule" />
 
-        <section class="education" aria-label="Education">
+        <section class="education" aria-labelledby="education-heading">
+            <h2 class="section-heading" id="education-heading">Education</h2>
             <article class="role">
                 <div class="role__meta">
-                    <span class="role__years">2023–2026</span>
+                    <span class="role__years">2023 - 2026</span>
                 </div>
                 <div class="role__body">
-                    <h2 class="role__title">
+                    <h3 class="role__title">
                         Associate of Applied Science in Computer Information
                         Technology
-                    </h2>
+                    </h3>
                     <p class="role__company">
                         Nashville State Community College
                     </p>
@@ -108,17 +103,46 @@ const description =
 
         <hr class="rule" />
 
-        <section class="practice" aria-label="Areas of practice">
+        <section class="projects" aria-labelledby="projects-heading">
+            <h2 class="section-heading" id="projects-heading">Projects</h2>
+            <div class="project-list">
+                {
+                    [...projects, ...websites].map((project) => (
+                        <article class="project">
+                            <div class="project__meta">{project.type}</div>
+                            <div class="project__body">
+                                <h3 class="project__title">
+                                    <a
+                                        class="link link--ink"
+                                        href={project.url}
+                                        rel="noopener"
+                                        target="_blank"
+                                    >
+                                        {project.name}
+                                    </a>
+                                </h3>
+                                <p class="project__description">
+                                    {project.description}
+                                </p>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </section>
+
+        <hr class="rule" />
+
+        <section class="practice" aria-labelledby="competencies-heading">
+            <h2 class="section-heading" id="competencies-heading">
+                Core competencies
+            </h2>
             {
-                practice.map((area, i) => (
+                practice.map((area) => (
                     <article class="area">
-                        <div class="area__meta">
-                            {i === 0 && (
-                                <span class="area__label">practice</span>
-                            )}
-                        </div>
+                        <div class="area__meta" aria-hidden="true" />
                         <div class="area__body">
-                            <h2 class="area__title">{area.title}</h2>
+                            <h3 class="area__title">{area.title}</h3>
                             <p class="area__desc">{area.body}</p>
                         </div>
                     </article>
@@ -126,31 +150,46 @@ const description =
             }
         </section>
 
-        <section class="toolset" aria-label="Tools">
-            <div class="toolset__meta">
-                <span class="toolset__label">tools</span>
+        <section class="skills" aria-labelledby="skills-heading">
+            <h2 class="section-heading" id="skills-heading">
+                Technical skills
+            </h2>
+            <div class="toolset">
+                <div class="toolset__meta" aria-hidden="true"></div>
+                <ul class="toolset__list">
+                    {
+                        tools.map((skill) => (
+                            <li
+                                data-skill={skill.name}
+                                data-proficiency={skill.proficiency}
+                                tabindex="0"
+                                aria-label={`${skill.name}: ${skill.proficiency}`}
+                            >
+                                <span>{skill.name}</span>
+                            </li>
+                        ))
+                    }
+                </ul>
             </div>
-            <ul class="toolset__list">
-                {tools.map((t) => <li>{t}</li>)}
-            </ul>
         </section>
 
         <aside class="motto" aria-label="Closing note">
-            <div class="motto__meta" aria-hidden="true">motto</div>
+            <div class="motto__meta" aria-hidden="true">approach</div>
             <button
                 class="motto__text"
                 type="button"
-                aria-label="Show another motto"
+                aria-label="Show another professional principle"
                 data-motto-play
             >
-                I can explain BGP, but neither of us will enjoy it.
+                I build systems that can be understood and maintained by
+                someone other than me.
             </button>
         </aside>
 
         <hr class="rule" />
 
         <footer class="foot">
-            <span class="foot__build">build 0.1 / Nashville</span>
+            <span class="foot__build">Nashville, Tennessee</span>
             <button
                 class="foot__home"
                 type="button"

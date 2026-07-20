@@ -5,23 +5,23 @@ export type Area = {
 
 export const practice: Area[] = [
   {
-    title: 'Networking & Systems Administration',
-    body: 'Design and maintain business network infrastructure. Administer mail servers, web servers, and databases. Implement security and monitoring.',
+    title: 'Network and systems administration',
+    body: 'Design and maintain business networks, Linux servers, mail systems, web servers, and databases. Configure monitoring, backups, and access controls.',
   },
   {
-    title: 'Desktop Support & Technical Services',
-    body: 'End-user support across Windows, Mac, and Linux. Hardware and software troubleshooting, system imaging and deployment, IT asset management.',
+    title: 'IT support and endpoint management',
+    body: 'Support Windows, macOS, and Linux endpoints. Diagnose hardware and software problems, deploy system images, and maintain device inventories.',
   },
   {
-    title: 'Programming & Automation Engineering',
-    body: 'Automation through scripting and open-source development. Custom tools for operational workflows, CI/CD pipelines, and system monitoring.',
+    title: 'Software development and automation',
+    body: 'Write scripts and internal tools for operational workflows, CI/CD pipelines, infrastructure management, and system monitoring.',
   },
   {
-    title: 'Web Development & Frontend Engineering',
-    body: 'Web applications with Svelte and Tailwind. Responsive, accessible interfaces for internal tools and client work.',
+    title: 'Web application development',
+    body: 'Build responsive, accessible web applications and internal tools with TypeScript, Svelte, and Tailwind CSS.',
   },
   {
-    title: 'Creative Production & Media Services',
-    body: 'Video production, live audio-visual systems, and digital content for broadcast and clients.',
+    title: 'Media systems and production',
+    body: 'Operate live audiovisual systems and produce video and digital content for broadcast and client work.',
   },
 ];
