@@ -10,12 +10,17 @@ const description =
 
 <script>
     import "../scripts/toolset-drag";
+    import "../scripts/page-play";
 </script>
 
 <Layout title="Owen Rummage" description={description}>
     <div class="page">
         <header class="hero">
-            <h1 class="hero__name">Owen Rummage</h1>
+            <h1 class="hero__name">
+                <button class="hero__name-button" type="button" data-name-play>
+                    Owen Rummage
+                </button>
+            </h1>
             <p class="hero__statement">
                 Systems engineer and founder building open, scalable
                 infrastructure, cloud platforms, and networks that prioritize
@@ -47,24 +52,31 @@ const description =
                 work.map((role) => (
                     <article
                         class:list={["role", role.current && "role--current"]}
+                        data-role-play
                     >
                         <div class="role__meta">
-                            {role.current ? (
-                                <span class="role__live">
-                                    <span>{role.years}</span>
-                                </span>
-                            ) : (
-                                <span class="role__years">{role.years}</span>
-                            )}
+                            <button
+                                class="role__pin"
+                                type="button"
+                                aria-label={`Pin ${role.title} at ${role.company}`}
+                                aria-pressed="false"
+                                data-role-pin
+                            >
+                                {role.current ? (
+                                    <span class="role__live">
+                                        <span>{role.years}</span>
+                                    </span>
+                                ) : (
+                                    <span class="role__years">
+                                        {role.years}
+                                    </span>
+                                )}
+                            </button>
                         </div>
                         <div class="role__body">
                             <h2 class="role__title">{role.title}</h2>
                             <p class="role__company">{role.company}</p>
-                            <ul class="role__bullets">
-                                {role.bullets.map((line) => (
-                                    <li>{line}</li>
-                                ))}
-                            </ul>
+                            <p class="role__description">{role.description}</p>
                         </div>
                     </article>
                 ))
@@ -86,13 +98,10 @@ const description =
                     <p class="role__company">
                         Nashville State Community College
                     </p>
-                    <ul class="role__bullets">
-                        <li>
-                            Concentration in Systems Administration and
-                            Management.
-                        </li>
-                        <li>Graduated May 2026.</li>
-                    </ul>
+                    <p class="role__description">
+                        Concentration in Systems Administration and Management.
+                        Graduated May 2026.
+                    </p>
                 </div>
             </article>
         </section>
@@ -128,16 +137,28 @@ const description =
 
         <aside class="motto" aria-label="Closing note">
             <div class="motto__meta" aria-hidden="true">motto</div>
-            <p class="motto__text">
+            <button
+                class="motto__text"
+                type="button"
+                aria-label="Show another motto"
+                data-motto-play
+            >
                 Stay humble enough to learn, and confident enough to build.
-            </p>
+            </button>
         </aside>
 
         <hr class="rule" />
 
         <footer class="foot">
             <span class="foot__build">build 0.1 / Nashville</span>
-            <span class="foot__home">rummage.cc</span>
+            <button
+                class="foot__home"
+                type="button"
+                aria-label="Launch a small surprise"
+                data-home-play
+            >
+                rummage.cc
+            </button>
         </footer>
     </div>
 </Layout>

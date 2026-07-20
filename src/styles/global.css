@@ -227,6 +227,24 @@ button {
     font-feature-settings: "kern", "ss01";
     font-variation-settings: "wght" 540;
 }
+.hero__name-button {
+    display: inline-block;
+    color: inherit;
+    font: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        color var(--dur-fast) var(--ease-out-quint),
+        text-shadow var(--dur-base) var(--ease-out-quint);
+}
+.hero__name-button:hover,
+.hero__name-button.is-glitched {
+    color: var(--color-accent-strong);
+    text-shadow: 0.04em 0 color-mix(in oklch, var(--color-accent) 35%, transparent);
+}
 .hero__statement {
     font-size: var(--fs-statement);
     line-height: var(--leading-statement);
@@ -310,12 +328,16 @@ button {
     flex-direction: column;
 }
 .role {
+    position: relative;
     display: grid;
     grid-template-columns: var(--col-meta) 1fr;
     gap: var(--gap-meta);
     padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
     border-top: 1px solid transparent;
     transition: border-color var(--dur-base) var(--ease-out-quint);
+}
+.role.is-pinned {
+    border-top-color: var(--color-accent);
 }
 .role + .role {
     border-top-color: var(--color-rule);
@@ -339,6 +361,18 @@ button {
 }
 .role__years {
     font-variant-numeric: tabular-nums;
+}
+.role__pin {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    white-space: inherit;
+    transition: color var(--dur-fast) var(--ease-out-quint);
+}
+.role__pin:hover,
+.role__pin[aria-pressed="true"] {
+    color: var(--color-accent);
 }
 .role__live {
     display: inline-flex;
@@ -383,19 +417,13 @@ button {
     letter-spacing: var(--tracking-tight);
     line-height: 1.35;
 }
-.role__bullets {
-    list-style: none;
-    padding: 0;
-    margin: 0.5rem 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+.role__description {
+    margin-top: 0.25rem;
     color: var(--color-ink-soft);
-}
-.role__bullets li {
     font-size: var(--fs-body);
     line-height: var(--leading-body);
     text-wrap: pretty;
+    max-width: 62ch;
 }
 .role--current .role__title {
     color: var(--color-ink);
@@ -572,6 +600,7 @@ body.is-toolset-dragging * {
     user-select: none;
 }
 .motto__text {
+    display: block;
     font-family: var(--font-sans);
     font-style: italic;
     font-size: var(--fs-statement);
@@ -583,6 +612,15 @@ body.is-toolset-dragging * {
     font-variation-settings:
         "wght" 420,
         "slnt" -10;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out-quint);
+}
+.motto__text:hover {
+    color: var(--color-accent);
+}
+.motto__text.is-swapping {
+    animation: motto-in 420ms var(--ease-out-expo);
 }
 
 /* ============================================================
@@ -613,6 +651,12 @@ body.is-toolset-dragging * {
 }
 .foot__home {
     font-variant-numeric: tabular-nums;
+    color: inherit;
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease-out-quint);
+}
+.foot__home:hover {
+    color: var(--color-accent);
 }
 .foot__handle {
     color: var(--color-muted);
@@ -633,6 +677,50 @@ body.is-toolset-dragging * {
     100% {
         box-shadow: 0 0 0 0
             color-mix(in oklch, var(--color-accent) 0%, transparent);
+    }
+}
+
+@keyframes motto-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.35rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Full-page easter egg, triggered from the footer or keyboard sequence. */
+.play-layer {
+    position: fixed;
+    z-index: var(--z-focus);
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.play-layer i {
+    position: absolute;
+    left: var(--x);
+    bottom: -2rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+    font-style: normal;
+    opacity: 0;
+    animation: bit-rise 2s var(--delay) var(--ease-out-expo) both;
+}
+@keyframes bit-rise {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0);
+    }
+    18% {
+        opacity: 0.9;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--drift), -105vh, 0) rotate(150deg);
     }
 }
 
@@ -696,8 +784,11 @@ body.is-toolset-dragging * {
             color-mix(in oklch, var(--color-accent) 25%, transparent);
     }
     .toolset__list li:hover,
-    .toolset__list li:hover::before {
+    .toolset__list li:hover::before,
+    .motto__text.is-swapping,
+    .play-layer i {
         transform: none;
+        animation: none;
     }
 }
 
@@ -713,7 +804,8 @@ body.is-toolset-dragging * {
         --color-accent: #6b2d7a;
         --color-rule: #cccccc;
     }
-    .theme-toggle {
+    .theme-toggle,
+    .play-layer {
         display: none;
     }
     .role__dot {
