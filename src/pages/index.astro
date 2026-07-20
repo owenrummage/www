@@ -51,7 +51,7 @@ const description =
                         <div class="role__meta">
                             {role.current ? (
                                 <span class="role__live">
-                                    <span>present</span>
+                                    <span>{role.years}</span>
                                 </span>
                             ) : (
                                 <span class="role__years">{role.years}</span>
@@ -69,6 +69,32 @@ const description =
                     </article>
                 ))
             }
+        </section>
+
+        <hr class="rule" />
+
+        <section class="education" aria-label="Education">
+            <article class="role">
+                <div class="role__meta">
+                    <span class="role__years">2023–2026</span>
+                </div>
+                <div class="role__body">
+                    <h2 class="role__title">
+                        Associate of Applied Science in Computer Information
+                        Technology
+                    </h2>
+                    <p class="role__company">
+                        Nashville State Community College
+                    </p>
+                    <ul class="role__bullets">
+                        <li>
+                            Concentration in Systems Administration and
+                            Management.
+                        </li>
+                        <li>Graduated May 2026.</li>
+                    </ul>
+                </div>
+            </article>
         </section>
 
         <hr class="rule" />
