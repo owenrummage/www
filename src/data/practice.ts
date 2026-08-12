@@ -5,23 +5,19 @@ export type Area = {
 
 export const practice: Area[] = [
   {
-    title: 'Network and systems administration',
-    body: 'Design and maintain business networks, Linux servers, mail systems, web servers, and databases. Configure monitoring, backups, and access controls.',
+    title: 'Help desk and customer support',
+    body: 'Handle incoming support calls and tickets, gather clear information about symptoms, and communicate solutions to users with different levels of technical comfort.',
   },
   {
-    title: 'IT support and endpoint management',
-    body: 'Support Windows, macOS, and Linux endpoints. Diagnose hardware and software problems, deploy system images, and maintain device inventories.',
+    title: 'Endpoint deployment and management',
+    body: 'Deploy and image Windows endpoints, support Windows, macOS, and ChromeOS devices, run hardware diagnostics, and maintain device inventories.',
   },
   {
-    title: 'Software development and automation',
-    body: 'Write scripts and internal tools for operational workflows, CI/CD pipelines, infrastructure management, and system monitoring.',
+    title: 'Network and connectivity troubleshooting',
+    body: 'Diagnose Wi-Fi, routing, switching, VLAN, VPN, DNS, and DHCP issues for client and enterprise networks.',
   },
   {
-    title: 'Web application development',
-    body: 'Build responsive, accessible web applications and internal tools with TypeScript, Svelte, and Tailwind CSS.',
-  },
-  {
-    title: 'Media systems and production',
-    body: 'Operate live audiovisual systems and produce video and digital content for broadcast and client work.',
+    title: 'Documentation and escalation',
+    body: 'Document troubleshooting steps clearly and escalate issues that need additional attention, keeping work moving from intake through resolution.',
   },
 ];

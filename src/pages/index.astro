@@ -3,10 +3,9 @@ import Layout from "../layouts/Layout.astro";
 import { work } from "../data/work";
 import { practice } from "../data/practice";
 import { tools } from "../data/tools";
-import { projects, websites } from "../data/projects";
 
 const description =
-    "Systems engineer specializing in Linux infrastructure, network engineering, cloud platforms, and automation.";
+    "Hands-on IT support professional with experience in helpdesk support, endpoint deployment, and network troubleshooting.";
 ---
 
 <script>
@@ -23,9 +22,10 @@ const description =
                 </button>
             </h1>
             <p class="hero__statement">
-                Systems engineer specializing in Linux infrastructure, network
-                engineering, cloud platforms, and automation. Based in
-                Nashville, Tennessee.
+                Hands-on IT support professional with experience handling
+                support calls, troubleshooting computers and connectivity,
+                deploying endpoints, and helping users with different levels
+                of technical comfort. Based in Nashville, Tennessee.
             </p>
             <p class="hero__contact">
                 <a class="link" href="mailto:hello@rummage.cc"
@@ -83,52 +83,18 @@ const description =
             <h2 class="section-heading" id="education-heading">Education</h2>
             <article class="role">
                 <div class="role__meta">
-                    <span class="role__years">2023 - 2026</span>
+                    <span class="role__years">A.A.S.</span>
                 </div>
                 <div class="role__body">
                     <h3 class="role__title">
-                        Associate of Applied Science in Computer Information
-                        Technology
+                        Computer Information Technology - Systems
+                        Administration
                     </h3>
                     <p class="role__company">
                         Nashville State Community College
                     </p>
-                    <p class="role__description">
-                        Concentration in Systems Administration and Management.
-                        Graduated May 2026.
-                    </p>
                 </div>
             </article>
-        </section>
-
-        <hr class="rule" />
-
-        <section class="projects" aria-labelledby="projects-heading">
-            <h2 class="section-heading" id="projects-heading">Projects</h2>
-            <div class="project-list">
-                {
-                    [...projects, ...websites].map((project) => (
-                        <article class="project">
-                            <div class="project__meta">{project.type}</div>
-                            <div class="project__body">
-                                <h3 class="project__title">
-                                    <a
-                                        class="link link--ink"
-                                        href={project.url}
-                                        rel="noopener"
-                                        target="_blank"
-                                    >
-                                        {project.name}
-                                    </a>
-                                </h3>
-                                <p class="project__description">
-                                    {project.description}
-                                </p>
-                            </div>
-                        </article>
-                    ))
-                }
-            </div>
         </section>
 
         <hr class="rule" />
@@ -153,8 +119,16 @@ const description =
         <section class="skills" aria-labelledby="skills-heading">
             <h2 class="section-heading" id="skills-heading">
                 Technical skills
+                <button
+                    class="skills__toggle"
+                    type="button"
+                    aria-expanded="false"
+                    data-skills-toggle
+                >
+                    Show more
+                </button>
             </h2>
-            <div class="toolset">
+            <div class="toolset" data-toolset>
                 <div class="toolset__meta" aria-hidden="true"></div>
                 <ul class="toolset__list">
                     {
@@ -162,6 +136,7 @@ const description =
                             <li
                                 data-skill={skill.name}
                                 data-proficiency={skill.proficiency}
+                                data-extra={skill.extra ? "true" : undefined}
                                 tabindex="0"
                                 aria-label={`${skill.name}: ${skill.proficiency}`}
                             >
@@ -181,8 +156,7 @@ const description =
                 aria-label="Show another professional principle"
                 data-motto-play
             >
-                I build systems that can be understood and maintained by
-                someone other than me.
+                Good systems should be easy to understand, maintain, and use.
             </button>
         </aside>
 

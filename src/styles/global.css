@@ -556,6 +556,31 @@ button {
 .skills {
     margin-top: clamp(2.75rem, 5.5vw, 4rem);
 }
+.skills__toggle {
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    letter-spacing: var(--tracking-mono);
+    color: var(--color-muted);
+    background: none;
+    border: 1px solid var(--color-rule);
+    border-radius: 3px;
+    padding: 0.2em 0.6em;
+    margin-left: 0.75em;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: color 160ms ease, border-color 160ms ease;
+}
+.skills__toggle:hover,
+.skills__toggle:focus-visible {
+    color: var(--color-ink);
+    border-color: var(--color-ink-soft);
+}
+.toolset__list li[data-extra="true"] {
+    display: none;
+}
+.toolset[data-show-extra] .toolset__list li[data-extra="true"] {
+    display: inline-flex;
+}
 .toolset__meta {
     font-family: var(--font-mono);
     font-size: var(--fs-meta);

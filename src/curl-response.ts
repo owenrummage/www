@@ -1,5 +1,4 @@
 import { practice } from "./data/practice.ts";
-import { projects, websites } from "./data/projects.ts";
 import { tools } from "./data/tools.ts";
 import { work } from "./data/work.ts";
 
@@ -81,13 +80,6 @@ const experience = work.flatMap((role, index) => [
     ...(index < work.length - 1 ? [""] : []),
 ]);
 
-const projectList = [...projects, ...websites].flatMap((project, index, all) => [
-    { text: project.name.toUpperCase(), style: `${color.bold}${color.purple}` },
-    { text: `${project.type}  ·  ${project.url}`, style: color.amber },
-    { text: project.description, style: color.text },
-    ...(index < all.length - 1 ? [""] : []),
-]);
-
 const competencies = practice.flatMap((area, index) => [
     { text: area.title.toUpperCase(), style: `${color.bold}${color.purple}` },
     { text: area.body, style: color.text },
@@ -101,28 +93,34 @@ const proficiencyOrder = [
     "Familiar",
 ] as const;
 
-const skills = proficiencyOrder.flatMap((level, index) => {
-    const names = tools
-        .filter((tool) => tool.proficiency === level)
-        .map((tool) => tool.name)
-        .join(" · ");
-    return [
-        { text: level.toUpperCase(), style: `${color.bold}${color.purple}` },
-        { text: names, style: color.text },
-        ...(index < proficiencyOrder.length - 1 ? [""] : []),
-    ];
-});
+const baseTools = tools.filter((tool) => !tool.extra);
+
+const skills = proficiencyOrder
+    .map((level) => ({
+        level,
+        names: baseTools
+            .filter((tool) => tool.proficiency === level)
+            .map((tool) => tool.name)
+            .join(" · "),
+    }))
+    .filter((group) => group.names)
+    .flatMap((group, index, all) => [
+        { text: group.level.toUpperCase(), style: `${color.bold}${color.purple}` },
+        { text: group.names, style: color.text },
+        ...(index < all.length - 1 ? [""] : []),
+    ]);
 
 const page = `
 ${color.purple}     ▄████▄   ▄▄▄▄▄▄▄▄
     ▄██▀▀██▄  ███▀▀▀███       ${color.bold}${color.text}OWEN RUMMAGE${color.reset}
-${color.purple}    ███  ███  ███▄▄▄██▀       ${color.amber}Systems engineer${color.reset}
+${color.purple}    ███  ███  ███▄▄▄██▀       ${color.amber}IT support professional${color.reset}
 ${color.purple}    ▀██▄▄██▀  ███  ▀██▄       ${color.muted}Nashville, Tennessee${color.reset}
 ${color.purple}     ▀████▀   ███    ███
-${color.border}  ────────────────────────    ${color.green}Linux · networks · cloud · automation${color.reset}
+${color.border}  ────────────────────────    ${color.green}Helpdesk · networking · endpoint deployment${color.reset}
 
-${color.text}  Systems engineer specializing in Linux infrastructure, network engineering,
-  cloud platforms, and automation. Based in Nashville, Tennessee.${color.reset}
+${color.text}  Hands-on IT support professional with experience handling support calls,
+  troubleshooting computers and connectivity, deploying endpoints, documenting
+  work, and helping users with different levels of technical comfort.${color.reset}
 
   ${hyperlink("hello@rummage.cc", "mailto:hello@rummage.cc")}                  ${hyperlink("github.com/owenrummage", "https://github.com/owenrummage")}
   ${hyperlink("linkedin.com/in/orummage", "https://linkedin.com/in/orummage")}          ${hyperlink("rummage.cc", "https://rummage.cc")}
@@ -130,19 +128,16 @@ ${color.text}  Systems engineer specializing in Linux infrastructure, network en
 ${section("EXPERIENCE", experience)}
 
 ${section("EDUCATION", [
-    { text: "ASSOCIATE OF APPLIED SCIENCE IN COMPUTER INFORMATION TECHNOLOGY", style: `${color.bold}${color.purple}` },
-    { text: "Nashville State Community College  ·  2023 - 2026", style: color.amber },
-    { text: "Concentration in Systems Administration and Management. Graduated May 2026.", style: color.text },
+    { text: "A.A.S, COMPUTER INFORMATION TECHNOLOGY - SYSTEMS ADMINISTRATION", style: `${color.bold}${color.purple}` },
+    { text: "Nashville State Community College", style: color.amber },
 ])}
-
-${section("PROJECTS", projectList)}
 
 ${section("CORE COMPETENCIES", competencies)}
 
 ${section("TECHNICAL SKILLS", skills)}
 
 ${section("APPROACH", [
-    { text: "I build systems that can be understood and maintained by someone other than me.", style: `${color.bold}${color.green}` },
+    { text: "Good systems should be easy to understand, maintain, and use.", style: `${color.bold}${color.green}` },
 ])}
 
 ${color.muted}  $${color.reset} ${color.text}curl rummage.cc${color.reset}          ${color.muted}Get this page${color.reset}
