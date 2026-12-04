@@ -240,7 +240,6 @@ const arrowL = '<path d="M10 3 5 8l5 5" />';
                 </div>
               </div>
               <dl class="kv">
-                <div><dt>Type</dt><dd>{ssh.type}</dd></div>
                 <div><dt>Fingerprint</dt><dd><code class="break">{ssh.fingerprint}</code></dd></div>
                 <div><dt>File</dt><dd><a href={ssh.file}><code>rummage.cc{ssh.file}</code></a></dd></div>
               </dl>
@@ -262,10 +261,8 @@ const arrowL = '<path d="M10 3 5 8l5 5" />';
               </div>
               <dl class="kv">
                 <div><dt>Identity</dt><dd>{gpg.uid}</dd></div>
-                <div><dt>Type</dt><dd>{gpg.type}</dd></div>
                 <div><dt>Key ID</dt><dd><code>{gpg.id}</code></dd></div>
                 <div><dt>Fingerprint</dt><dd><code class="break">{groupFp(gpg.fingerprint)}</code></dd></div>
-                <div><dt>Valid</dt><dd><code>{gpg.created}</code> to <code>{gpg.expires}</code></dd></div>
                 <div><dt>File</dt><dd><a href={gpg.file}><code>rummage.cc{gpg.file}</code></a></dd></div>
               </dl>
             </section>
