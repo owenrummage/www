@@ -228,34 +228,46 @@ const arrowL = '<path d="M10 3 5 8l5 5" />';
             <section class="key" id="ssh" aria-labelledby="ssh-head">
               <div class="line">
                 <h3 class="pg__sub pg__sub--first" id="ssh-head">SSH</h3>
-                <span class="measure">{ssh.type}</span>
+                <div class="copymenu" data-copymenu>
+                  <button class="copy copy__main" type="button" data-copy-text={ssh.key} data-done="Key copied"><span data-copy-label>Copy key</span><span class="visually-hidden"> (SSH)</span></button>
+                  <button class="copy copy__more" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More ways to copy the SSH key" data-copymenu-toggle>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+                  </button>
+                  <div class="copymenu__list" role="menu" hidden>
+                    <button type="button" role="menuitem" data-copy-text={ssh.key} data-done="Key copied">Copy key</button>
+                    <button type="button" role="menuitem" data-copy-text="curl -s rummage.cc/ssh.pub >> ~/.ssh/authorized_keys" data-done="Command copied">Copy command<code>curl -s rummage.cc/ssh.pub &gt;&gt; ~/.ssh/authorized_keys</code></button>
+                  </div>
+                </div>
               </div>
               <dl class="kv">
+                <div><dt>Type</dt><dd>{ssh.type}</dd></div>
                 <div><dt>Fingerprint</dt><dd><code class="break">{ssh.fingerprint}</code></dd></div>
                 <div><dt>File</dt><dd><a href={ssh.file}><code>rummage.cc{ssh.file}</code></a></dd></div>
               </dl>
-              <div class="actions">
-                <button class="copy" type="button" data-copy-text={ssh.key}><span data-copy-label>Copy key</span><span class="visually-hidden"> (SSH)</span></button>
-                <code class="cmd">curl -s rummage.cc/ssh.pub &gt;&gt; ~/.ssh/authorized_keys</code>
-              </div>
             </section>
 
             <section class="key" id="gpg" aria-labelledby="gpg-head">
               <div class="line">
                 <h3 class="pg__sub" id="gpg-head">GPG</h3>
-                <span class="measure">{gpg.type}</span>
+                <div class="copymenu" data-copymenu>
+                  <button class="copy copy__main" type="button" data-copy-text={armored} data-done="Key copied"><span data-copy-label>Copy key</span><span class="visually-hidden"> (GPG)</span></button>
+                  <button class="copy copy__more" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More ways to copy the GPG key" data-copymenu-toggle>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+                  </button>
+                  <div class="copymenu__list" role="menu" hidden>
+                    <button type="button" role="menuitem" data-copy-text={armored} data-done="Key copied">Copy key</button>
+                    <button type="button" role="menuitem" data-copy-text="curl -s rummage.cc/owen.asc | gpg --import" data-done="Command copied">Copy command<code>curl -s rummage.cc/owen.asc | gpg --import</code></button>
+                  </div>
+                </div>
               </div>
               <dl class="kv">
                 <div><dt>Identity</dt><dd>{gpg.uid}</dd></div>
+                <div><dt>Type</dt><dd>{gpg.type}</dd></div>
                 <div><dt>Key ID</dt><dd><code>{gpg.id}</code></dd></div>
                 <div><dt>Fingerprint</dt><dd><code class="break">{groupFp(gpg.fingerprint)}</code></dd></div>
                 <div><dt>Valid</dt><dd><code>{gpg.created}</code> to <code>{gpg.expires}</code></dd></div>
                 <div><dt>File</dt><dd><a href={gpg.file}><code>rummage.cc{gpg.file}</code></a></dd></div>
               </dl>
-              <div class="actions">
-                <button class="copy" type="button" data-copy-text={armored}><span data-copy-label>Copy key</span><span class="visually-hidden"> (GPG)</span></button>
-                <code class="cmd">curl -s rummage.cc/owen.asc | gpg --import</code>
-              </div>
             </section>
           </div>
           <footer class="pg__foot">
@@ -456,7 +468,7 @@ const arrowL = '<path d="M10 3 5 8l5 5" />';
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     const t = e.target as HTMLElement;
-    if (t.closest('input, textarea, select, [contenteditable]')) return;
+    if (t.closest('input, textarea, select, [contenteditable], [data-copymenu]')) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
     else if (e.key === 'Home') { e.preventDefault(); goSpread(0); }
@@ -492,18 +504,63 @@ const arrowL = '<path d="M10 3 5 8l5 5" />';
     sync();
   });
 
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const label = btn.querySelector('[data-copy-label]')!;
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copyText!.trim());
-        label.textContent = 'Copied';
-      } catch {
-        label.textContent = "Couldn't copy, use the file link";
-      }
-      btn.dataset.state = 'done';
-      setTimeout(() => { label.textContent = 'Copy key'; delete btn.dataset.state; }, 1800);
+  function closeMenus(except?: Element) {
+    document.querySelectorAll<HTMLElement>('[data-copymenu]').forEach((m) => {
+      if (m === except) return;
+      m.querySelector<HTMLElement>('[role="menu"]')!.hidden = true;
+      m.querySelector('[data-copymenu-toggle]')!.setAttribute('aria-expanded', 'false');
     });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-copymenu]').forEach((menu) => {
+    const toggle = menu.querySelector<HTMLButtonElement>('[data-copymenu-toggle]')!;
+    const list = menu.querySelector<HTMLElement>('[role="menu"]')!;
+    const items = [...list.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')];
+    const label = menu.querySelector<HTMLElement>('.copy__main [data-copy-label]')!;
+    let timer = 0;
+
+    const open = (focusFirst: boolean) => {
+      closeMenus(menu);
+      list.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      if (focusFirst) items[0].focus();
+    };
+    const close = (refocus: boolean) => {
+      list.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (refocus) toggle.focus();
+    };
+
+    toggle.addEventListener('click', () => (list.hidden ? open(false) : close(false)));
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); open(true); }
+    });
+    list.addEventListener('keydown', (e) => {
+      const i = items.indexOf(document.activeElement as HTMLButtonElement);
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      e.stopPropagation();
+    });
+
+    menu.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copyText!.trim());
+          label.textContent = btn.dataset.done!;
+        } catch {
+          label.textContent = "Couldn't copy";
+        }
+        menu.dataset.state = 'done';
+        if (!list.hidden) close(btn.getAttribute('role') === 'menuitem');
+        clearTimeout(timer);
+        timer = window.setTimeout(() => { label.textContent = 'Copy key'; delete menu.dataset.state; }, 1800);
+      });
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('[data-copymenu]')) closeMenus();
   });
 
   if (single.matches && location.pathname.replace(/\/$/, '') === '/keys') face = 6;
