@@ -4,22 +4,26 @@ import { work } from "./data/work.ts";
 
 const width = 86;
 const esc = "\x1b";
+// Site palette: Purple Heart #5F22D9, Gillando Yellow #D7AD0D, Persian Red #C92B28,
+// plus whites and greys. 24-bit escapes, so every terminal shows the exact colors.
+const rgb = (r: number, g: number, b: number) => `${esc}[38;2;${r};${g};${b}m`;
 const color = {
     reset: `${esc}[0m`,
     bold: `${esc}[1m`,
-    purple: `${esc}[38;5;141m`,
-    blue: `${esc}[38;5;117m`,
-    amber: `${esc}[38;5;215m`,
-    green: `${esc}[38;5;114m`,
-    text: `${esc}[38;5;252m`,
-    muted: `${esc}[38;5;245m`,
-    border: `${esc}[38;5;240m`,
+    purple: rgb(95, 34, 217),
+    yellow: rgb(215, 173, 13),
+    red: rgb(201, 43, 40),
+    text: rgb(236, 236, 236),
+    muted: rgb(150, 150, 154),
+    // Purple Heart lifted toward white (same tint as the site's Night links), so box
+    // borders read on dark terminals.
+    border: rgb(183, 156, 238),
 };
 
 type DisplayLine = string | { text: string; style?: string };
 
 function hyperlink(label: string, url: string): string {
-    return `${esc}]8;;${url}${esc}\\${color.blue}${esc}[4m${label}${esc}[24m${esc}]8;;${esc}\\`;
+    return `${esc}]8;;${url}${esc}\\${color.yellow}${esc}[4m${label}${esc}[24m${esc}]8;;${esc}\\`;
 }
 
 function quietHyperlink(label: string, url: string): string {
@@ -69,19 +73,19 @@ function section(title: string, lines: DisplayLine[]): string {
         })
         .join("\n");
 
-    const styledTop = top.replace(label, `${color.bold}${color.purple}${label}${color.reset}${color.border}`);
+    const styledTop = top.replace(label, `${color.bold}${color.yellow}${label}${color.reset}${color.border}`);
     return `${color.border}${styledTop}${color.reset}\n${body}\n${color.border}└${"─".repeat(width)}┘${color.reset}`;
 }
 
 const experience = work.flatMap((role, index) => [
-    { text: role.title.toUpperCase(), style: `${color.bold}${color.purple}` },
-    { text: `${role.company}  ·  ${role.years}`, style: color.amber },
+    { text: role.title.toUpperCase(), style: `${color.bold}${color.text}` },
+    { text: `${role.company}  ·  ${role.years}`, style: color.red },
     { text: role.description, style: color.text },
     ...(index < work.length - 1 ? [""] : []),
 ]);
 
 const competencies = practice.flatMap((area, index) => [
-    { text: area.title.toUpperCase(), style: `${color.bold}${color.purple}` },
+    { text: area.title.toUpperCase(), style: `${color.bold}${color.text}` },
     { text: area.body, style: color.text },
     ...(index < practice.length - 1 ? [""] : []),
 ]);
@@ -105,7 +109,7 @@ const skills = proficiencyOrder
     }))
     .filter((group) => group.names)
     .flatMap((group, index, all) => [
-        { text: group.level.toUpperCase(), style: `${color.bold}${color.purple}` },
+        { text: group.level.toUpperCase(), style: `${color.bold}${color.text}` },
         { text: group.names, style: color.text },
         ...(index < all.length - 1 ? [""] : []),
     ]);
@@ -113,14 +117,14 @@ const skills = proficiencyOrder
 const page = `
 ${color.purple}     ▄████▄   ▄▄▄▄▄▄▄▄
     ▄██▀▀██▄  ███▀▀▀███       ${color.bold}${color.text}OWEN RUMMAGE${color.reset}
-${color.purple}    ███  ███  ███▄▄▄██▀       ${color.amber}IT support professional${color.reset}
+${color.purple}    ███  ███  ███▄▄▄██▀       ${color.red}Learner, tinkerer, engineer${color.reset}
 ${color.purple}    ▀██▄▄██▀  ███  ▀██▄       ${color.muted}Nashville, Tennessee${color.reset}
 ${color.purple}     ▀████▀   ███    ███
-${color.border}  ────────────────────────    ${color.green}Helpdesk · networking · endpoint deployment${color.reset}
+${color.muted}  ────────────────────────    ${color.yellow}Systems · networks · things I built to see if I could${color.reset}
 
-${color.text}  Hands-on IT support professional with experience handling support calls,
-  troubleshooting computers and connectivity, deploying endpoints, documenting
-  work, and helping users with different levels of technical comfort.${color.reset}
+${color.text}  Learner, tinkerer, engineer. I like playing with as much as I can get my
+  hands on: networks, servers, macOS apps, Linux installers, benchmarks.
+  Projects and the full resume live at rummage.cc.${color.reset}
 
   ${hyperlink("hello@rummage.cc", "mailto:hello@rummage.cc")}                  ${hyperlink("github.com/owenrummage", "https://github.com/owenrummage")}
   ${hyperlink("linkedin.com/in/orummage", "https://linkedin.com/in/orummage")}          ${hyperlink("rummage.cc", "https://rummage.cc")}
@@ -128,20 +132,27 @@ ${color.text}  Hands-on IT support professional with experience handling support
 ${section("EXPERIENCE", experience)}
 
 ${section("EDUCATION", [
-    { text: "A.A.S, COMPUTER INFORMATION TECHNOLOGY - SYSTEMS ADMINISTRATION", style: `${color.bold}${color.purple}` },
-    { text: "Nashville State Community College", style: color.amber },
+    { text: "A.A.S, COMPUTER INFORMATION TECHNOLOGY - SYSTEMS ADMINISTRATION", style: `${color.bold}${color.text}` },
+    { text: "Nashville State Community College", style: color.red },
 ])}
 
 ${section("CORE COMPETENCIES", competencies)}
 
 ${section("TECHNICAL SKILLS", skills)}
 
-${section("APPROACH", [
-    { text: "Good systems should be easy to understand, maintain, and use.", style: `${color.bold}${color.green}` },
+${section("KEYS", [
+    { text: "SSH  rummage.cc/ssh.pub", style: color.text },
+    { text: "     SHA256:nZEliMO2a04wqGv/bO/Rtz8ChRid3MzVoFkPebOdNKk", style: color.muted },
+    { text: "GPG  rummage.cc/owen.asc", style: color.text },
+    { text: "     8095 0ECE F21C 88C1 AEEC  3C91 8AD3 FED8 A343 34CF", style: color.muted },
 ])}
 
-${color.muted}  $${color.reset} ${color.text}curl rummage.cc${color.reset}          ${color.muted}Get this page${color.reset}
-${color.muted}  $${color.reset} ${color.text}open ${hyperlink("https://rummage.cc", "https://rummage.cc")}${color.reset}  ${color.muted}Visit the web version${color.reset}
+${section("APPROACH", [
+    { text: "Good systems should be easy to understand, maintain, and use.", style: `${color.bold}${color.purple}` },
+])}
+
+${color.red}  $${color.reset} ${color.text}curl rummage.cc${color.reset}          ${color.muted}Get this page${color.reset}
+${color.red}  $${color.reset} ${color.text}open ${hyperlink("https://rummage.cc", "https://rummage.cc")}${color.reset}  ${color.muted}Visit the web version${color.reset}
 \n${color.muted}  Inspired by Dave Eddy's ${quietHyperlink("ysap.sh", "https://ysap.sh")}.${color.reset}
 ${color.reset}`;
 

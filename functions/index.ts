@@ -12,7 +12,8 @@ export function onRequest(context: PagesContext): Response | Promise<Response> {
     const isCommandLineClient =
         /^curl(?:\/|$)/i.test(userAgent) || accept.trim() === "*/*";
 
-    if (request.method === "GET" && isCommandLineClient) {
+    const path = new URL(request.url).pathname;
+    if (request.method === "GET" && path === "/" && isCommandLineClient) {
         return curlResponse();
     }
 

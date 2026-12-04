@@ -1,0 +1,513 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { contact } from '../data/site';
+import { work } from '../data/work';
+import { projects } from '../data/projects';
+import { practice } from '../data/practice';
+import { tools } from '../data/tools';
+import { ssh, gpg } from '../data/keys';
+import fs from 'node:fs';
+
+interface Props {
+  /** 0 = closed on the cover, 1 = Projects, 2 = Resume, 3 = Contact + Keys */
+  spread: number;
+}
+
+const { spread } = Astro.props;
+
+const contents = [
+  { go: 1, href: '/projects', label: 'Projects', note: 'Things I built to see if I could', page: 1 },
+  { go: 2, href: '/resume', label: 'Resume', note: 'Work, school, and what I know', page: 3 },
+  { go: 3, href: '/contact', label: 'Contact & keys', note: 'Email, GitHub, SSH, GPG', page: 5 },
+];
+
+const [lead, ...rest] = projects;
+const isExternal = (u?: string) => !!u && u.startsWith('http');
+
+const levels = ['Advanced', 'Proficient', 'Working knowledge', 'Familiar'] as const;
+const skillGroups = [
+  { name: 'Systems and networks', items: tools.filter((t) => t.extra) },
+  { name: 'Support and endpoints', items: tools.filter((t) => !t.extra) },
+].map((g) => ({
+  ...g,
+  rows: levels
+    .map((level) => ({ level, names: g.items.filter((t) => t.proficiency === level).map((t) => t.name) }))
+    .filter((r) => r.names.length),
+}));
+
+const armored = fs.readFileSync(new URL('../../public/owen.asc', import.meta.url), 'utf8').trim();
+const groupFp = (fp: string) => fp.match(/.{4}/g)!.join(' ');
+
+// Faces in reading order: 0 cover, then the left and right page of each spread.
+const activeFace = spread === 0 ? 0 : 2 * spread - 1;
+const shown = (i: number) => (spread === 0 ? i === 0 : i === 2 * spread - 1 || i === 2 * spread);
+const face = (i: number, extra = '') => ({
+  class: ['face', extra, i === activeFace && 'is-active'].filter(Boolean).join(' '),
+  tabindex: -1,
+  'data-face': i,
+  inert: shown(i) ? undefined : true,
+});
+const leafCount = 3;
+// Leaf k carries the right page of spread k+1 and the left page of spread k+2.
+const leafClass = (k: number) => ['leaf', k < spread - 1 && 'is-flipped'].filter(Boolean).join(' ');
+const leafStyle = (k: number) => `z-index:${k < spread - 1 ? k + 1 : leafCount * 2 - k}`;
+
+const arrowR = '<path d="m6 3 5 5-5 5" />';
+const arrowL = '<path d="M10 3 5 8l5 5" />';
+---
+
+<div class="book" data-book data-spread={spread}>
+  <div class="spine" aria-hidden="true"></div>
+
+  <!-- Spread 1, left page: sits under everything on the left -->
+  <section {...face(1, 'face--left face--base')} aria-label="Projects, page 1">
+    <div class="pg">
+      <header class="pg__head">
+        <a href="/" data-go="0" class="pg__home">rummage.cc</a>
+        <ThemeToggle />
+      </header>
+      <div class="pg__body" tabindex="0">
+        <h2 class="pg__title">Projects</h2>
+        <p class="lede">Things I've built while tinkering, newest first. Most started as "I wonder if I could make that."</p>
+
+        <article class="feature" id={lead.slug}>
+          <div class="line">
+            <h3 class="feature__name">{lead.name}</h3>
+            <span class="measure">{lead.year}</span>
+          </div>
+          <p class="feature__summary">{lead.summary}</p>
+          <p>{lead.detail}</p>
+          <p class="meta">{lead.stack} · {lead.status} · not public yet</p>
+        </article>
+      </div>
+      <footer class="pg__foot">
+        <a class="turn" href="/" data-turn="prev"><svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowL} />Cover</a>
+        <span class="folio">1</span>
+      </footer>
+    </div>
+  </section>
+
+  <div class="leaves">
+    <!-- Leaf 0: Projects (right) / Resume (left) -->
+    <div class={leafClass(0)} style={leafStyle(0)}>
+      <section {...face(2, 'face--front')} aria-label="Projects, page 2">
+        <div class="pg">
+          <header class="pg__head"><span>Projects</span><span class="num">{projects.length} entries</span></header>
+          <div class="pg__body" tabindex="0">
+            <ol class="list">
+              {rest.map((p) => (
+                <li id={p.slug}>
+                  <div class="line">
+                    <h3 class="item__title">
+                      {p.url ? <a href={p.url} rel={isExternal(p.url) ? 'noopener' : undefined}>{p.name}</a> : p.name}
+                    </h3>
+                    <span class="measure">{p.year}</span>
+                  </div>
+                  <p>{p.summary}</p>
+                  <p class="meta">{p.stack}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <footer class="pg__foot">
+            <span class="folio">2</span>
+            <a class="turn" href="/resume" data-turn="next">Resume<svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowR} /></a>
+          </footer>
+        </div>
+      </section>
+
+      <section {...face(3, 'face--back face--left')} aria-label="Resume, page 3">
+        <div class="pg">
+          <header class="pg__head">
+            <a href="/" data-go="0" class="pg__home">rummage.cc</a>
+            <ThemeToggle />
+          </header>
+          <div class="pg__body" tabindex="0">
+            <h2 class="pg__title">Resume</h2>
+            <p class="lede">The paid part of the tinkering. I learn by breaking things on purpose, and work is where that pays off.</p>
+            <h3 class="pg__sub">Experience</h3>
+            <ol class="list">
+              {work.map((r) => (
+                <li class:list={[r.current && 'is-current']}>
+                  <div class="line">
+                    <h4 class="item__title">{r.title}</h4>
+                    <span class="measure">{r.years}</span>
+                  </div>
+                  <p class="item__org">{r.company}{r.place && `, ${r.place}`}</p>
+                  <p>{r.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <footer class="pg__foot">
+            <a class="turn" href="/projects" data-turn="prev"><svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowL} />Projects</a>
+            <span class="folio">3</span>
+          </footer>
+        </div>
+      </section>
+    </div>
+
+    <!-- Leaf 1: Resume (right) / Contact (left) -->
+    <div class={leafClass(1)} style={leafStyle(1)}>
+      <section {...face(4, 'face--front')} aria-label="Resume, page 4">
+        <div class="pg">
+          <header class="pg__head"><span>Resume</span></header>
+          <div class="pg__body" tabindex="0">
+            <h3 class="pg__sub pg__sub--first">What I play with</h3>
+            {skillGroups.map((g) => (
+              <div class="skills">
+                <h4 class="skills__name">{g.name}</h4>
+                <dl>
+                  {g.rows.map((row) => (
+                    <div><dt>{row.level}</dt><dd>{row.names.join(', ')}</dd></div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+
+            <h3 class="pg__sub">Education</h3>
+            <div class="line">
+              <h4 class="item__title">Computer Information Technology, Systems Administration</h4>
+              <span class="measure">A.A.S.</span>
+            </div>
+            <p class="item__org">Nashville State Community College</p>
+
+            <h3 class="pg__sub">What I do at work</h3>
+            <dl class="areas">
+              {practice.map((a) => (
+                <div><dt>{a.title}</dt><dd>{a.body}</dd></div>
+              ))}
+            </dl>
+          </div>
+          <footer class="pg__foot">
+            <span class="folio">4</span>
+            <a class="turn" href="/contact" data-turn="next">Contact<svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowR} /></a>
+          </footer>
+        </div>
+      </section>
+
+      <section {...face(5, 'face--back face--left')} aria-label="Contact, page 5">
+        <div class="pg">
+          <header class="pg__head">
+            <a href="/" data-go="0" class="pg__home">rummage.cc</a>
+            <ThemeToggle />
+          </header>
+          <div class="pg__body" tabindex="0">
+            <h2 class="pg__title">Say hello</h2>
+            <p class="lede">Want to swap notes on a project, or have something you think I should try? Email reaches me fastest.</p>
+            <dl class="kv">
+              <div><dt>Email</dt><dd><a class="big" href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+              <div><dt>GitHub</dt><dd><a href={contact.github} rel="me noopener">github.com/owenrummage</a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href={contact.linkedin} rel="me noopener">linkedin.com/in/orummage</a></dd></div>
+              <div><dt>Based in</dt><dd>{contact.location}, US Central time</dd></div>
+              <div><dt>Terminal</dt><dd><code>curl rummage.cc</code></dd></div>
+            </dl>
+            <h3 class="pg__sub">Checking it's me</h3>
+            <p>
+              Commits and messages from me are signed with GPG key <code>{gpg.id}</code>.
+              Server access uses the SSH key on the facing page. Check a fingerprint before you trust either one.
+            </p>
+          </div>
+          <footer class="pg__foot">
+            <a class="turn" href="/resume" data-turn="prev"><svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowL} />Resume</a>
+            <span class="folio">5</span>
+          </footer>
+        </div>
+      </section>
+    </div>
+
+    <!-- Leaf 2: Keys (right) / endpaper -->
+    <div class={leafClass(2)} style={leafStyle(2)}>
+      <section {...face(6, 'face--front')} aria-label="Keys, page 6" id="keys">
+        <div class="pg">
+          <header class="pg__head"><span>Keys</span></header>
+          <div class="pg__body" tabindex="0">
+            <h2 class="pg__title">Keys</h2>
+            <p class="lede">Check the fingerprint, then copy the key or grab the file.</p>
+
+            <section class="key" id="ssh" aria-labelledby="ssh-head">
+              <div class="line">
+                <h3 class="pg__sub pg__sub--first" id="ssh-head">SSH</h3>
+                <span class="measure">{ssh.type}</span>
+              </div>
+              <dl class="kv">
+                <div><dt>Fingerprint</dt><dd><code class="break">{ssh.fingerprint}</code></dd></div>
+                <div><dt>File</dt><dd><a href={ssh.file}><code>rummage.cc{ssh.file}</code></a></dd></div>
+              </dl>
+              <div class="actions">
+                <button class="copy" type="button" data-copy-text={ssh.key}><span data-copy-label>Copy key</span><span class="visually-hidden"> (SSH)</span></button>
+                <code class="cmd">curl -s rummage.cc/ssh.pub &gt;&gt; ~/.ssh/authorized_keys</code>
+              </div>
+            </section>
+
+            <section class="key" id="gpg" aria-labelledby="gpg-head">
+              <div class="line">
+                <h3 class="pg__sub" id="gpg-head">GPG</h3>
+                <span class="measure">{gpg.type}</span>
+              </div>
+              <dl class="kv">
+                <div><dt>Identity</dt><dd>{gpg.uid}</dd></div>
+                <div><dt>Key ID</dt><dd><code>{gpg.id}</code></dd></div>
+                <div><dt>Fingerprint</dt><dd><code class="break">{groupFp(gpg.fingerprint)}</code></dd></div>
+                <div><dt>Valid</dt><dd><code>{gpg.created}</code> to <code>{gpg.expires}</code></dd></div>
+                <div><dt>File</dt><dd><a href={gpg.file}><code>rummage.cc{gpg.file}</code></a></dd></div>
+              </dl>
+              <div class="actions">
+                <button class="copy" type="button" data-copy-text={armored}><span data-copy-label>Copy key</span><span class="visually-hidden"> (GPG)</span></button>
+                <code class="cmd">curl -s rummage.cc/owen.asc | gpg --import</code>
+              </div>
+            </section>
+          </div>
+          <footer class="pg__foot">
+            <span class="folio">6</span>
+            <a class="turn" href="/" data-go="0">Close the book</a>
+          </footer>
+        </div>
+      </section>
+      <section class="face face--back face--endpaper" data-endpaper inert aria-hidden="true"></section>
+    </div>
+  </div>
+
+  <!-- The cover: fills the screen while closed, swings open on its spine -->
+  <section {...face(0, 'face--cover')} aria-label="Cover">
+    <div class="cover">
+      <header class="cover__top">
+        <span class="cover__mark">rummage.cc</span>
+        <ThemeToggle />
+      </header>
+
+      <div class="cover__title">
+        <h1>Owen<br />Rummage</h1>
+        <p class="cover__sub">Learner, tinkerer, engineer. I like playing with as much as I can get my hands on, and writing down what works.</p>
+      </div>
+
+      <nav class="cover__contents" aria-label="Contents">
+        <ol>
+          {contents.map((c) => (
+            <li>
+              <a href={c.href} data-go={c.go}>
+                <span class="cover__entry">{c.label}</span>
+                <span class="cover__note">{c.note}</span>
+                <span class="cover__page num">p. {c.page}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <footer class="cover__foot">
+        <ul class="cover__links" aria-label="Quick links">
+          <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><a href={contact.github} rel="me noopener">GitHub</a></li>
+          <li><a href={contact.linkedin} rel="me noopener">LinkedIn</a></li>
+          <li><a href="/ssh.pub" class="mono">ssh.pub</a></li>
+          <li><a href="/owen.asc" class="mono">owen.asc</a></li>
+        </ul>
+        <a class="cover__open" href="/projects" data-turn="next">
+          Open the book
+          <svg viewBox="0 0 16 16" aria-hidden="true" set:html={arrowR} />
+        </a>
+        <p class="cover__hint"><kbd aria-label="Right arrow">→</kbd> or swipe to turn pages</p>
+      </footer>
+    </div>
+  </section>
+</div>
+
+<script>
+  const book = document.querySelector<HTMLElement>('[data-book]')!;
+  const cover = book.querySelector<HTMLElement>('.face--cover')!;
+  const leaves = [...book.querySelectorAll<HTMLElement>('.leaf')];
+  const faces = [...book.querySelectorAll<HTMLElement>('.face[data-face]')].sort(
+    (a, b) => Number(a.dataset.face) - Number(b.dataset.face),
+  );
+  const paths = ['/', '/projects', '/resume', '/contact'];
+  const titles = ['Owen Rummage', 'Projects · Owen Rummage', 'Resume · Owen Rummage', 'Contact and keys · Owen Rummage'];
+  const LAST = 3;
+  const TURN_MS = 900;
+  const COVER_MS = 1100;
+  const STAGGER = 160;
+
+  const single = matchMedia('(max-width: 56rem)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let spread = Number(book.dataset.spread) || 0;
+  let face = spread === 0 ? 0 : 2 * spread - 1;
+  let busy = false;
+
+  const spreadOf = (f: number) => Math.ceil(f / 2);
+  const firstFace = (s: number) => (s === 0 ? 0 : 2 * s - 1);
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  function stack() {
+    cover.classList.toggle('is-open', spread > 0);
+    leaves.forEach((leaf, k) => {
+      const flipped = k < spread - 1;
+      leaf.classList.toggle('is-flipped', flipped);
+      leaf.style.zIndex = String(flipped ? k + 1 : leaves.length * 2 - k);
+    });
+  }
+
+  function sync() {
+    book.dataset.spread = String(spread);
+    const visible = single.matches ? [face] : spread === 0 ? [0] : [2 * spread - 1, 2 * spread];
+    faces.forEach((f, i) => {
+      f.inert = !visible.includes(i);
+      f.classList.toggle('is-active', single.matches && i === face);
+    });
+    document.title = titles[spread];
+  }
+
+  function record(push: boolean) {
+    const path = paths[spread];
+    const here = location.pathname.replace(/\/$/, '') || '/';
+    if (push && here !== path) history.pushState({ spread }, '', path);
+    else history.replaceState({ spread }, '', location.pathname + location.hash);
+  }
+
+  function focusSpread() {
+    const target = faces[single.matches ? face : Math.max(0, firstFace(spread))];
+    target?.focus({ preventScroll: true });
+  }
+
+  // Wide screens: the cover swings open, then leaves turn one after another.
+  async function turnTo(target: number, push = true) {
+    if (busy || target === spread || target < 0 || target > LAST) return;
+    busy = true;
+    const steps: Array<() => void> = [];
+    const turnLeaf = (k: number, forward: boolean, n: number) => () => {
+      const leaf = leaves[k];
+      leaf.style.zIndex = String(100 + n);
+      leaf.classList.add('is-turning');
+      leaf.classList.toggle('is-flipped', forward);
+    };
+
+    if (target > spread) {
+      if (spread === 0) steps.push(() => cover.classList.add('is-open'));
+      for (let k = Math.max(spread, 1) - 1; k < target - 1; k++) steps.push(turnLeaf(k, true, steps.length));
+    } else {
+      for (let k = spread - 2; k >= Math.max(target, 1) - 1; k--) steps.push(turnLeaf(k, false, steps.length));
+      if (target === 0) steps.push(() => cover.classList.remove('is-open'));
+    }
+
+    const from = spread;
+    spread = target;
+    book.dataset.spread = String(spread);
+    book.dataset.from = String(from);
+
+    if (reduced.matches) {
+      steps.forEach((s) => s());
+    } else {
+      for (let i = 0; i < steps.length; i++) {
+        steps[i]();
+        if (i < steps.length - 1) await wait(i === 0 && from === 0 ? 420 : STAGGER);
+      }
+      await wait(Math.max(TURN_MS, from === 0 || target === 0 ? COVER_MS : 0));
+    }
+
+    leaves.forEach((l) => l.classList.remove('is-turning'));
+    face = firstFace(spread);
+    stack();
+    sync();
+    record(push);
+    busy = false;
+    focusSpread();
+  }
+
+  // Narrow screens: one page at a time, the top page swings away on its spine.
+  async function flipTo(target: number, push = true) {
+    if (busy || target === face || target < 0 || target > faces.length - 1) return;
+    busy = true;
+    const from = faces[face];
+    const to = faces[target];
+    const forward = target > face;
+    to.classList.add('is-active');
+    to.inert = false;
+
+    if (reduced.matches) {
+      await to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160 }).finished;
+    } else {
+      const swing = [
+        { transform: 'rotateY(0deg)', filter: 'brightness(1)' },
+        { transform: 'rotateY(-96deg)', filter: 'brightness(0.8)' },
+      ];
+      const moving = forward ? from : to;
+      from.style.zIndex = forward ? '3' : '2';
+      to.style.zIndex = forward ? '2' : '3';
+      await moving.animate(forward ? swing : [...swing].reverse(), {
+        duration: 640,
+        easing: 'cubic-bezier(0.55, 0.05, 0.45, 1)',
+      }).finished;
+    }
+    from.style.zIndex = '';
+    to.style.zIndex = '';
+    face = target;
+    spread = spreadOf(face);
+    stack();
+    sync();
+    record(push);
+    busy = false;
+    focusSpread();
+  }
+
+  const next = () => (single.matches ? flipTo(face + 1) : turnTo(spread + 1));
+  const prev = () => (single.matches ? flipTo(face - 1) : turnTo(spread - 1));
+  const goSpread = (s: number, push = true) => (single.matches ? flipTo(firstFace(s), push) : turnTo(s, push));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target as HTMLElement;
+    if (t.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') { e.preventDefault(); goSpread(0); }
+    else if (e.key === 'End') { e.preventDefault(); goSpread(LAST); }
+  });
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-turn], [data-go]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (a.dataset.go !== undefined) goSpread(Number(a.dataset.go));
+    else if (a.dataset.turn === 'next') next();
+    else prev();
+  });
+
+  let touchX = 0;
+  let touchY = 0;
+  book.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+  book.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? next : prev)();
+  });
+
+  addEventListener('popstate', (e) => {
+    const s = e.state?.spread ?? Math.max(0, paths.indexOf(location.pathname.replace(/\/$/, '') || '/'));
+    goSpread(s, false);
+  });
+
+  single.addEventListener('change', () => {
+    face = firstFace(spread);
+    stack();
+    sync();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const label = btn.querySelector('[data-copy-label]')!;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyText!.trim());
+        label.textContent = 'Copied';
+      } catch {
+        label.textContent = "Couldn't copy, use the file link";
+      }
+      btn.dataset.state = 'done';
+      setTimeout(() => { label.textContent = 'Copy key'; delete btn.dataset.state; }, 1800);
+    });
+  });
+
+  if (single.matches && location.pathname.replace(/\/$/, '') === '/keys') face = 6;
+  stack();
+  sync();
+  record(false);
+</script>

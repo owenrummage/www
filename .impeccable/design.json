@@ -1,0 +1,645 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T14:02:09.152Z",
+  "title": "Design System: rummage.cc",
+  "extensions": {
+    "colorMeta": {
+      "purple-heart": {
+        "role": "primary",
+        "displayName": "Purple Heart",
+        "canonical": "#5f22d9",
+        "tonalRamp": [
+          "#0b0523",
+          "#251655",
+          "#422a8e",
+          "#6140ca",
+          "#8259ff",
+          "#a18bff",
+          "#c4b9ff",
+          "#eae4ff"
+        ]
+      },
+      "purple-heart-deep": {
+        "role": "primary",
+        "displayName": "Purple Heart Deep",
+        "canonical": "color-mix(in srgb, #5f22d9 82%, black)",
+        "tonalRamp": [
+          "#0b061f",
+          "#251a4e",
+          "#423083",
+          "#6148bb",
+          "#8163f5",
+          "#a291ff",
+          "#c5bbff",
+          "#ebe6ff"
+        ]
+      },
+      "gillando-yellow": {
+        "role": "secondary",
+        "displayName": "Gillando Yellow",
+        "canonical": "#d7ad0d",
+        "tonalRamp": [
+          "#110a00",
+          "#312300",
+          "#553e00",
+          "#7c5c00",
+          "#a57c00",
+          "#c2a23d",
+          "#e0c781",
+          "#ffeebe"
+        ]
+      },
+      "persian-red": {
+        "role": "tertiary",
+        "displayName": "Persian Red",
+        "canonical": "#c92b28",
+        "tonalRamp": [
+          "#1b0302",
+          "#460e0b",
+          "#761e1a",
+          "#a92f29",
+          "#de443c",
+          "#f77a6e",
+          "#ffab9f",
+          "#ffdad1"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "On Accent White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "desk": {
+        "role": "neutral",
+        "displayName": "Desk Grey",
+        "canonical": "#e6e6e3",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeed"
+        ]
+      },
+      "desk-ink": {
+        "role": "neutral",
+        "displayName": "Desk Ink",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "desk-soft": {
+        "role": "neutral",
+        "displayName": "Desk Soft",
+        "canonical": "#555553",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c8",
+          "#eeeeed"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#161616",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#55555a",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616165",
+          "#828287",
+          "#a4a4a9",
+          "#c9c9cc",
+          "#eeeef1"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dcdcdf",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828285",
+          "#a5a5a7",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
+      },
+      "slip": {
+        "role": "neutral",
+        "displayName": "Slip",
+        "canonical": "#f3f3f4",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616162",
+          "#828283",
+          "#a5a5a6",
+          "#c9c9c9",
+          "#eeeeef"
+        ]
+      },
+      "cover-ink": {
+        "role": "neutral",
+        "displayName": "Cover Ink",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "selection": {
+        "role": "secondary",
+        "displayName": "Yellow Selection",
+        "canonical": "color-mix(in srgb, #d7ad0d 45%, white)",
+        "tonalRamp": [
+          "#0e0b02",
+          "#2b250b",
+          "#4c421a",
+          "#6f6129",
+          "#94823c",
+          "#b3a56f",
+          "#d4c9a0",
+          "#f6efd2"
+        ]
+      },
+      "night-desk": {
+        "role": "neutral",
+        "displayName": "Night Desk",
+        "canonical": "#111112",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424243",
+          "#616162",
+          "#828283",
+          "#a5a5a6",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "night-desk-ink": {
+        "role": "neutral",
+        "displayName": "Night Desk Ink",
+        "canonical": "#f2f2f2",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "night-desk-soft": {
+        "role": "neutral",
+        "displayName": "Night Desk Soft",
+        "canonical": "#a3a3a6",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828285",
+          "#a5a5a7",
+          "#c9c9cb",
+          "#eeeef0"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#1e1e20",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#f1f1f1",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "night-ink-soft": {
+        "role": "neutral",
+        "displayName": "Night Ink Soft",
+        "canonical": "#b1b1b6",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616164",
+          "#828286",
+          "#a4a4a8",
+          "#c9c9cc",
+          "#eeeef0"
+        ]
+      },
+      "night-hair": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "#343438",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616164",
+          "#828286",
+          "#a4a4a8",
+          "#c9c9cc",
+          "#eeeef0"
+        ]
+      },
+      "night-slip": {
+        "role": "neutral",
+        "displayName": "Night Slip",
+        "canonical": "#27272a",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616164",
+          "#828285",
+          "#a5a5a8",
+          "#c9c9cb",
+          "#eeeef0"
+        ]
+      },
+      "night-link": {
+        "role": "primary",
+        "displayName": "Lifted Purple",
+        "canonical": "color-mix(in srgb, #5f22d9 45%, white)",
+        "tonalRamp": [
+          "#0d0816",
+          "#281f3b",
+          "#473864",
+          "#695491",
+          "#8c71bf",
+          "#ad98d9",
+          "#cfbff2",
+          "#f2e8ff"
+        ]
+      },
+      "night-selection": {
+        "role": "primary",
+        "displayName": "Night Selection",
+        "canonical": "color-mix(in srgb, #5f22d9 55%, black)",
+        "tonalRamp": [
+          "#0b081a",
+          "#251e43",
+          "#413771",
+          "#6052a3",
+          "#816fd6",
+          "#a398ed",
+          "#c7c0ff",
+          "#ece8ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Cover Display",
+        "purpose": "The name on the yellow cover. Used once."
+      },
+      "headline": {
+        "displayName": "Page Title",
+        "purpose": "One per page, followed by a red 2.5rem x 3px rule."
+      },
+      "feature": {
+        "displayName": "Feature Name",
+        "purpose": "Lead project name, in the link colour."
+      },
+      "title": {
+        "displayName": "Section Head",
+        "purpose": "Sections within a page: Experience, Skills, SSH, GPG."
+      },
+      "item": {
+        "displayName": "Entry Title",
+        "purpose": "List entry titles; the base for the cover subtitle and primary button."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One-sentence introduction under a page title, max 34rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text on paper."
+      },
+      "label": {
+        "displayName": "Running Head",
+        "purpose": "Running heads, folios, key/value terms, nav links. Sentence case, no tracking."
+      },
+      "mono": {
+        "displayName": "Machine Text",
+        "purpose": "Keys, fingerprints, shell commands, file names, key caps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "page-day",
+        "value": "0 24px 40px -28px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.18)",
+        "purpose": "Every page face in Day: paper resting on the desk."
+      },
+      {
+        "name": "page-night",
+        "value": "0 24px 44px -26px rgb(0 0 0 / 0.9), 0 0 0 1px #2a2a2d",
+        "purpose": "Every page face in Night, with a hairline edge against the dark desk."
+      },
+      {
+        "name": "gutter-shade",
+        "value": "linear-gradient(to right, rgb(0 0 0 / 0.09), transparent)",
+        "purpose": "2.25rem shade on the binding side of every inner page."
+      },
+      {
+        "name": "turn-shade",
+        "value": "linear-gradient(to left, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.04) 70%)",
+        "purpose": "Light crossing a turning leaf; opacity 0 to 1 to 0 over the turn."
+      },
+      {
+        "name": "nav-current",
+        "value": "inset 0 -2px 0 #c92b28",
+        "purpose": "Red underline on the current nav link (a rule, not elevation)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-turn",
+        "value": "cubic-bezier(0.45, 0.05, 0.25, 1)",
+        "purpose": "Desktop leaf turn and turn shade."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "UI state changes: link underline, button fill, arrow nudge, theme background."
+      },
+      {
+        "name": "turn",
+        "value": "900ms",
+        "purpose": "Duration of one desktop leaf turn (rotateY -180deg)."
+      },
+      {
+        "name": "turn-stagger",
+        "value": "140ms",
+        "purpose": "Delay between leaves when jumping several stops."
+      },
+      {
+        "name": "swing",
+        "value": "620ms cubic-bezier(0.55, 0.05, 0.45, 1)",
+        "purpose": "Narrow single-page swing to -95deg with brightness 0.82."
+      },
+      {
+        "name": "ui-fast",
+        "value": "160ms",
+        "purpose": "Hover and state transitions."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "200ms, translateX(3px)",
+        "purpose": "Arrow icons move toward their direction on hover."
+      },
+      {
+        "name": "theme-change",
+        "value": "240ms",
+        "purpose": "Desk background change between Day and Night."
+      },
+      {
+        "name": "reduced-crossfade",
+        "value": "160ms linear opacity",
+        "purpose": "Reduced motion: single-page changes crossfade; spread turns are instant."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "single-page",
+        "value": "56rem",
+        "purpose": "At or below: one page at a time, swing flip, binding on every page, brand and hint hidden."
+      },
+      {
+        "name": "compact",
+        "value": "30rem",
+        "purpose": "At or below: key/value term column 5.75rem, title lines wrap."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Open the Book Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single primary action on the cover; turns to the first spread.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Open the book <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:0.5rem;min-height:2.75rem;padding:0 1.25rem;border-radius:3px;background:#5f22d9;color:#fff;font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;font-weight:750;font-stretch:85%;font-size:1.0625rem;text-decoration:none;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1);}.ds-btn-primary:hover{background:#4e1cb2;}.ds-btn-primary:hover svg{transform:translateX(3px);}.ds-btn-primary:focus-visible{outline:2px solid #141414;outline-offset:2px;}.ds-btn-primary svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform 200ms cubic-bezier(0.16,1,0.3,1);}"
+    },
+    {
+      "name": "Copy Key Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Copies a public key; inverts to Ink on Paper and reads Copied for 1.8s.",
+      "html": "<button class=\"ds-btn-copy\" type=\"button\">Copy key</button> <button class=\"ds-btn-copy\" type=\"button\" data-state=\"done\">Copied</button>",
+      "css": ".ds-btn-copy{appearance:none;display:inline-flex;align-items:center;min-height:2.25rem;padding:0 1rem;border:0;border-radius:3px;background:#5f22d9;color:#fff;font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;font-size:0.9375rem;font-weight:700;font-stretch:85%;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1);}.ds-btn-copy:hover{background:#4e1cb2;}.ds-btn-copy:focus-visible{outline:2px solid #5f22d9;outline-offset:2px;}.ds-btn-copy[data-state=\"done\"]{background:#161616;color:#fff;}"
+    },
+    {
+      "name": "Top Bar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Four stops on the desk bar; the current stop gets a red underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Title</a><a href=\"#\" aria-current=\"page\">Projects</a><a href=\"#\">Resume</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:0.25rem;background:#e6e6e3;padding:0.5rem;font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;}.ds-nav a{display:inline-flex;align-items:center;min-height:2rem;padding:0 0.625rem;color:#555553;font-weight:650;font-stretch:82%;text-decoration:none;transition:color 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 160ms cubic-bezier(0.16,1,0.3,1);}.ds-nav a:hover{color:#1a1a1a;}.ds-nav a[aria-current=\"page\"]{color:#1a1a1a;box-shadow:inset 0 -2px 0 #c92b28;}.ds-nav a:focus-visible{outline:2px solid #5f22d9;outline-offset:2px;border-radius:2px;}"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "custom",
+      "description": "Segmented Day / Night control on the desk bar.",
+      "html": "<div class=\"ds-theme\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" aria-pressed=\"true\">Day</button><button type=\"button\" aria-pressed=\"false\">Night</button></div>",
+      "css": ".ds-theme{display:inline-flex;border:1.5px solid #1a1a1a;border-radius:3px;overflow:hidden;font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;}.ds-theme button{appearance:none;border:0;background:transparent;color:#1a1a1a;font:inherit;font-size:0.875rem;font-weight:700;font-stretch:80%;min-height:2rem;padding:0 0.75rem;cursor:pointer;}.ds-theme button[aria-pressed=\"true\"]{background:#1a1a1a;color:#e6e6e3;}.ds-theme button:focus-visible{outline:2px solid #5f22d9;outline-offset:-3px;}"
+    },
+    {
+      "name": "Now Tag",
+      "kind": "chip",
+      "refersTo": "tag-now",
+      "description": "Marks the current role. The only chip; red means current.",
+      "html": "<h4 class=\"ds-item\">IT Manager<span class=\"ds-now\">Now</span></h4>",
+      "css": ".ds-item{margin:0;font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;font-size:1.0625rem;font-weight:700;line-height:1.35;color:#161616;}.ds-now{margin-left:0.5rem;padding:0.05rem 0.375rem;border-radius:2px;background:#c92b28;color:#fff;font-size:0.75rem;font-weight:700;vertical-align:0.15em;}"
+    },
+    {
+      "name": "Feature Panel",
+      "kind": "card",
+      "refersTo": "feature-card",
+      "description": "Slip-tinted panel holding the lead project. Flat, no border.",
+      "html": "<article class=\"ds-feature\"><div class=\"ds-line\"><h3 class=\"ds-feature__name\">Project name</h3><span class=\"ds-measure\">2026</span></div><p class=\"ds-feature__summary\">One line on what it does.</p><p class=\"ds-meta\">TypeScript · in progress</p></article>",
+      "css": ".ds-feature{padding:1.25rem 1.25rem 1.375rem;border-radius:4px;background:#f3f3f4;font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;color:#161616;}.ds-line{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;}.ds-feature__name{margin:0;font-size:1.75rem;line-height:1.1;font-weight:900;font-stretch:70%;color:#5f22d9;}.ds-measure{font-size:0.875rem;font-variant-numeric:tabular-nums;color:#55555a;}.ds-feature__summary{margin:0.375rem 0 0.625rem;font-weight:650;font-size:1.0625rem;}.ds-meta{margin:0.75rem 0 0;font-size:0.875rem;color:#55555a;}"
+    },
+    {
+      "name": "Key Slip",
+      "kind": "custom",
+      "refersTo": "slip",
+      "description": "A public key in mono on the Slip tint, with its copy command behind a red prompt.",
+      "html": "<pre class=\"ds-slip\">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA...</pre><code class=\"ds-cmd\">curl -s rummage.cc/ssh.pub</code>",
+      "css": ".ds-slip{margin:0;padding:0.75rem 0.875rem;border-radius:4px;background:#f3f3f4;color:#161616;font-family:\"Geist Mono Variable\",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.8125rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;}.ds-cmd{display:block;margin-top:0.75rem;font-family:\"Geist Mono Variable\",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.8125rem;color:#55555a;}.ds-cmd::before{content:\"$ \";color:#c92b28;}"
+    },
+    {
+      "name": "Page Title",
+      "kind": "custom",
+      "refersTo": "page",
+      "description": "Condensed black page title with the red current rule, then a lede, on plain paper.",
+      "html": "<div class=\"ds-page\"><h2 class=\"ds-title\">Projects</h2><p class=\"ds-lede\">Tools I wanted, so I built them. Newest first.</p></div>",
+      "css": ".ds-page{padding:1.5rem 2rem;background:#fff;border-radius:0 4px 4px 0;box-shadow:0 24px 40px -28px rgb(0 0 0 / 0.5),0 2px 4px -2px rgb(0 0 0 / 0.18);font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;color:#161616;}.ds-title{margin:0;font-size:2.5rem;line-height:1.05;font-weight:900;font-stretch:68%;letter-spacing:-0.015em;}.ds-title::after{content:\"\";display:block;width:2.5rem;height:3px;margin-top:0.875rem;background:#c92b28;}.ds-lede{margin:1rem 0 0;font-size:1.125rem;line-height:1.5;max-width:34rem;}"
+    },
+    {
+      "name": "Turn Link",
+      "kind": "nav",
+      "description": "Page-footer link to the next or previous stop, with a nudging arrow.",
+      "html": "<a class=\"ds-turn\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M13 8H3M7 4 3 8l4 4\"/></svg> Title</a> <a class=\"ds-turn ds-turn--next\" href=\"#\">Resume <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-turn{display:inline-flex;align-items:center;gap:0.375rem;min-height:2rem;color:#161616;font-family:\"Archivo Variable\",ui-sans-serif,system-ui,sans-serif;font-size:0.9375rem;font-weight:700;text-decoration:none;}.ds-turn:hover{color:#5f22d9;}.ds-turn:hover svg{transform:translateX(-3px);}.ds-turn--next:hover svg{transform:translateX(3px);}.ds-turn:focus-visible{outline:2px solid #5f22d9;outline-offset:2px;border-radius:2px;}.ds-turn svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform 200ms cubic-bezier(0.16,1,0.3,1);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Book",
+    "overview": "A small hardbound field book lying on a grey desk. It starts closed, yellow cover up, in the middle of the desk. Arrow keys, a click, or a swipe open it, and each leaf turns over on a real spine in 3D. There are four stops: the title cover, Projects, Resume, and Contact with Keys. On a wide screen each stop is a two-page spread. Below 56rem the book shows one page at a time, and the top page swings away on its binding.\n\nThe paper is plain white, never ruled, and set for reading: a generous sans at body size, hairlines between entries, and a running head and folio on every page. Colour is spent the way a field book spends it: a yellow cloth cover, a purple binding, and red ink only for the thing that is current. Everything else is black, white, and grey. Depth comes from paper resting on a desk and from light crossing a page as it turns, never from decorative effects.\n\nNight keeps the same book under a lamp: a near-black desk, charcoal paper, the cover still yellow, and links lifted to a lighter purple so they stay readable on dark paper. Day is the default unless the visitor's system prefers dark.",
+    "keyCharacteristics": [
+      "Three pinned inks, each with one job: yellow cover, purple binding and actions, red for \"current\".",
+      "Hierarchy carried by Archivo's width axis: condensed and heavy for display, normal width for reading.",
+      "Plain, unruled paper with hairline separators only.",
+      "One page shadow; pages lift off the desk, chrome stays flat.",
+      "A real page turn as the only navigation transition, with an instant or crossfade fallback under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Three Inks Rule",
+        "body": "Yellow is the cover, purple is binding and action, red is \"now\". No ink takes another's job, and no fourth accent is added.",
+        "section": "colors"
+      },
+      {
+        "name": "The Current-Only Red Rule",
+        "body": "Red marks the current page, the current role, or a live prompt. If nothing on screen is current, nothing is red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lifted Link Rule",
+        "body": "Night lifts only the link tint. Buttons, the spine and the cover keep their true pinned values in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Is the Voice Rule",
+        "body": "Hierarchy comes from Archivo's width axis plus weight, not from colour or case. Display sits at 66–70% width, labels and controls at 80–85%, reading text at 100%.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono for Machines Rule",
+        "body": "Geist Mono is reserved for strings someone will paste, verify, or type: keys, fingerprints, commands, file names, key caps. Prose and headings never use it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Spread Rule",
+        "body": "Content is authored as pages, two per stop. A new stop adds a leaf; it never adds a scrolling section to the desk.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper on a Desk Rule",
+        "body": "Only paper lifts. A shadow appears on a page face and nowhere else; controls, panels and bars stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep each pinned ink in its role: yellow for the cover, purple for binding, links and buttons, red only for the current item.",
+      "**Do** build hierarchy with Archivo's width axis and weight (display 66–70%, labels 80–85%) before reaching for size or colour.",
+      "**Do** put new content on a page with a running head, a folio and turn links, inside the existing spread structure.",
+      "**Do** keep reading text on plain paper at 1rem / 1.6, with ledes capped at 34rem.",
+      "**Do** use Geist Mono with tabular figures for anything a visitor will copy or verify.",
+      "**Do** give every turn a reduced-motion path: instant for spreads, a 160ms crossfade for single pages.",
+      "**Do** lift the link tint in Night (`night-link`) and keep everything else at its pinned value."
+    ],
+    "donts": [
+      "**Don't** rule the paper with writing lines; the owner rejected lined paper as hard to read. Hairlines separate entries only.",
+      "**Don't** put an owner name card or profile block inside the book; the cover carries the name.",
+      "**Don't** introduce a fourth accent or tint the greys toward any hue.",
+      "**Don't** use red as decoration; red means \"current\".",
+      "**Don't** add shadows to anything that is not a page.",
+      "**Don't** set headings or prose in mono, or labels in tracked uppercase."
+    ]
+  }
+}

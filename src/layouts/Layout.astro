@@ -1,8 +1,7 @@
 ---
-import '@fontsource-variable/geist';
+import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
-import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
   title: string;
@@ -10,6 +9,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, 'https://rummage.cc').href;
 ---
 
 <!doctype html>
@@ -18,36 +18,35 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rummage.cc" />
+    <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href="https://rummage.cc/" />
+    <link rel="canonical" href={canonical} />
+    <link rel="pgpkey" href="/owen.asc" />
 
     <script is:inline>
       (function () {
-        try {
-          const stored = localStorage.getItem('theme');
-          const prefersLight =
-            window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: light)').matches;
-          const theme = stored === 'light' || stored === 'dark'
-            ? stored
-            : prefersLight ? 'light' : 'dark';
+        function apply() {
+          var theme = 'light';
+          try {
+            var forced = new URLSearchParams(location.search).get('theme');
+            var stored = forced || localStorage.getItem('theme');
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+          } catch (_) {}
           document.documentElement.dataset.theme = theme;
-        } catch (_) {
-          document.documentElement.dataset.theme = 'dark';
         }
+        apply();
       })();
     </script>
   </head>
   <body>
-    <ThemeToggle />
     <slot />
   </body>
 </html>
