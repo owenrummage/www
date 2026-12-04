@@ -1020,7 +1020,7 @@ body {
 .copy__more {
     padding: 0 0.5rem;
     border-radius: 0 3px 3px 0;
-    box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.28);
+    margin-left: 1px; /* the paper shows through as the divider */
 }
 
 .copy__more svg {
